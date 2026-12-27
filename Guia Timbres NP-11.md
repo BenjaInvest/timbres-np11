@@ -1,6 +1,6 @@
 # Timbres NP-11
 
-App que dá 79 timbres novos ao Yamaha Piaggero NP-11: 23 gravados, com marca e modelo, e 56 sintetizados. O teclado manda as notas por MIDI; o PC ou o celular gera o som.
+App que dá 80 timbres novos ao Yamaha Piaggero NP-11: 24 gravados, com marca e modelo, e 56 sintetizados. O teclado manda as notas por MIDI; o PC ou o celular gera o som.
 
 > [!important] O som sai do PC ou do celular
 > O NP-11 não tem entrada de áudio nem aceita timbres novos na memória. Ligue fone ou caixa **no aparelho que roda o app**, com cabo. Bluetooth atrasa demais.
@@ -35,7 +35,7 @@ App que dá 79 timbres novos ao Yamaha Piaggero NP-11: 23 gravados, com marca e 
 
 ## Sobre os sons
 
-**Gravados (23):** vêm de bibliotecas livres, com o nome do instrumento que foi gravado. Autores, licenças e o que ficou de fora: [[CREDITOS]]. Alguns foram gravados de um emulador do original (Hammond, DX7, Lately Bass), e o app avisa. Para tocar sem internet, abra antes cada timbre que vai usar.
+**Gravados (24):** vêm de bibliotecas livres, com o nome do instrumento que foi gravado. Autores, licenças e o que ficou de fora: [[CREDITOS]]. Alguns foram gravados de um emulador do original (Hammond, DX7, Lately Bass), e o app avisa. Para tocar sem internet, abra antes cada timbre que vai usar.
 
 **Importados:** o app acha a nota de cada arquivo e espalha o som pelo teclado. Se soar na oitava errada, corrija em Ajustes, Editar. Notas soltas funcionam; melodias e acordes prontos não viram timbre. Sons do [Sample Focus](https://samplefocus.com/license) só podem entrar assim: a licença proíbe redistribuir os arquivos, então eles não vão para o GitHub.
 
@@ -48,6 +48,6 @@ Repositório: <https://github.com/BenjaInvest/timbres-np11>. Cada envio para a `
 - `app/js/presets.js`: lista de timbres. Copie uma linha para criar outro.
 - `app/js/engine.js`: motor, efeitos e vozes. `render-worker.js`: pianos, FM, cordas e sinos. `sf2.js`: SoundFont.
 - `app/js/recorded.js`: lista dos timbres gravados. `app/sons/`: um arquivo por timbre.
-- `_build/`: ícones, arquivo de teste e os scripts que baixam e montam os gravados (`baixar_gravados.py`, `montar_gravados.py`).
+- `_build/`: ícones, arquivo de teste e os scripts que baixam e montam os gravados (`baixar_gravados.py`, `extrair_sf2.py`, `montar_gravados.py`).
 
 Fonte do MIDI: [NP-31/NP-11 MIDI Reference, Yamaha](https://th.yamaha.com/files/download/other_assets/9/323539/np31_en_mr_a0.pdf)

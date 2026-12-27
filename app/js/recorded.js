@@ -3,6 +3,7 @@
 const V = 'https://github.com/sgossner/VCSL', F = 'https://freepats.zenvoid.org/', SFZ = 'https://github.com/sfzinstruments/';
 const VCSL = ['Versilian Studios (VCSL)', 'CC0', V], FP = (page, who = 'FreePats') => [who, 'CC0', F + page];
 const GREG = ['Greg Sullivan', 'CC BY 3.0', SFZ + 'GregSullivan.E-Pianos'];
+const SSS = page => ['Soundsource Studios', 'CC BY-SA 4.0', 'https://www.polyphone.io/en/soundfonts/synthesizers/' + page];
 const R = (id, fam, brand, model, ref, [author, lic, url], fx = {}, g = {}) =>
   ({ id: 'r-' + id, fam, name: `${brand} ${model}`, brand, ref, rec: { file: id, author, lic, url }, gen: [{ t: 'rec', file: id, rel: .25, ...g }], fx: { rev: .16, ...fx } });
 
@@ -30,4 +31,5 @@ export const RECORDED = [
   R('dxbrass', 'pad', 'Yamaha', 'DX7 Brass 7', 'gravado do emulador Dexed', FP('Synthesizer/synth-brass.html', 'Strix SoundFont Team (FreePats)'), { mod: 'chorus', fxAmt: .2 }, { rel: .35 }),
   R('dxbass', 'lead', 'Yamaha', 'DX7 Bass 1', 'gravado do emulador Hexter', FP('Synthesizer/synth-bass.html'), { rev: .04 }, { rel: .12 }),
   R('lately', 'lead', 'Yamaha', 'TX81Z Lately Bass', 'gravado do emulador Dexed', FP('Synthesizer/synth-bass.html', 'Yingchun Soul (FreePats)'), { rev: .04 }, { rel: .12 }),
+  R('dw8000', 'pluck', 'Korg', 'DW-8000 Digital Wire', 'sintetizador híbrido, 1985', SSS('494-korg-dw-8000-digital-wire'), { mod: 'chorus', fxAmt: .15, rev: .2 }, { rel: .3 }),
 ];
