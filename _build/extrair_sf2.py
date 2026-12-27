@@ -1,4 +1,4 @@
-"""Tira as notas de um .sf2 e acrescenta à lista do montar_gravados.py. Uso: python -I extrair_sf2.py PASTA_DE_TRABALHO timbre=arquivo.sf2 ..."""
+"""Tira as notas de um .sf2 e acrescenta à lista do montar_gravados.py. Uso: python -I extrair_sf2.py PASTA_DE_TRABALHO timbre=arquivo.sf2 ... (timbre+=arquivo.sf2 se o som se sustenta: corta a parte solta; timbre~=arquivo.sf2 corrige a afinação medida de cada nota)"""
 import json, os, struct, sys, wave
 import numpy as np
 W = sys.argv[1]; os.makedirs(f'{W}/sf2', exist_ok=True); L = json.load(open(f'{W}/lista.json'))
@@ -6,10 +6,16 @@ def held(ch, m, sr):
     """Som sustentado: corta onde a tecla foi solta, para o laço não pegar a queda."""
     w = int(.05 * sr); x = np.stack([c[:m] for c in ch], 1) / 32768; e = np.array([np.sqrt((x[i:i + w] ** 2).mean()) for i in range(0, m - w, w)]); e = np.convolve(e, np.ones(9) / 9, 'same')
     n = len(e); mid = np.median(e[n // 5:n * 3 // 5])
-    if e[int(n * .55)] < e[int(n * .2)] * .5: return m
     return min(m, int(np.nonzero(e > mid * .7)[0][-1] - 5) * w)
+def cents(x, sr, n):
+    """Quanto a nota gravada está acima da afinação, em cents, pelos 6 primeiros harmônicos."""
+    a = x[int(.1 * sr):int(1.8 * sr)].astype(float); N = 1 << 20; S = sum(np.abs(np.fft.rfft(a[:, c] * np.hanning(len(a)), N)) ** 2 for c in range(a.shape[1])); f = 440 * 2 ** ((n - 69) / 12); hz = sr / N; num = den = 0
+    for h in range(1, 7):
+        i, j = int(f * h * 2 ** -.05 / hz), int(f * h * 2 ** .05 / hz)
+        if j < len(S): c = 1200 * np.log2(np.arange(i, j) * hz / (f * h)); num += (S[i:j] * c).sum(); den += S[i:j].sum()
+    return round(num / den)
 for a in sys.argv[2:]:
-    k, f = a.split('=', 1); b = open(f, 'rb').read(); assert b[:4] == b'RIFF' and b[8:12] == b'sfbk', f
+    k, f = a.split('=', 1); sus, fix = '+' in k, '~' in k; k = k.strip('+~'); b = open(f, 'rb').read(); assert b[:4] == b'RIFF' and b[8:12] == b'sfbk', f
     ck = {}
     def walk(o, end):
         while o + 8 <= end:
@@ -31,9 +37,9 @@ for a in sys.argv[2:]:
     for r in regs: by.setdefault((vs.index(r['v']), r['root']), []).append(r)
     out = []
     for (l, n), rs in sorted(by.items()):
-        s = rs[0]['s']; ch = [pcm[r['s'][0]:r['s'][1]] for r in sorted(rs[:2], key=lambda r: r['s'][8] != 4)]; m = held(ch, min(map(len, ch)), s[4]); f = f'sf2/{k}_{l}_{n}.wav'
+        s = rs[0]['s']; ch = [pcm[r['s'][0]:r['s'][1]] for r in sorted(rs[:2], key=lambda r: r['s'][8] != 4)]; m = min(map(len, ch)); m = held(ch, m, s[4]) if sus else m; f = f'sf2/{k}_{l}_{n}.wav'
         with wave.open(f'{W}/{f}', 'wb') as w: w.setnchannels(len(ch)); w.setsampwidth(2); w.setframerate(s[4]); w.writeframes(np.stack([c[:m] for c in ch], 1).tobytes())
-        z = {'src': f, 'layer': l, 'root': n, 'tune': -rs[0]['tune'] if rs[0]['tune'] else 0}
+        z = {'src': f, 'layer': l, 'root': n, 'tune': rs[0]['tune'] - (cents(np.stack([c[:m] for c in ch], 1), s[4], n) if fix else 0)}
         if (rs[0]['g'].get(54, 0) & 3) in (1, 3): z['loop'] = [s[2] - s[0], s[3] - s[0]]
         out.append(z)
         if n % 12 == 0:

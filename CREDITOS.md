@@ -19,6 +19,7 @@ As notas foram escolhidas, cortadas, normalizadas e convertidas para MP3 a parti
 | Roland Alpha Juno-2 Saturn | Soundsource Studios, [Polyphone](https://www.polyphone.io/en/soundfonts/synthesizers/491-roland-alpha-juno-2-saturn) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); o arquivo convertido segue a mesma licença |
 | Roland Alpha Juno-2 A-String | Soundsource Studios, [Polyphone](https://www.polyphone.io/en/soundfonts/synthesizers/495-roland-alpha-juno-2-a-string) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); o arquivo convertido segue a mesma licença |
 | Roland Alpha Juno-2 Jump | Soundsource Studios, [Polyphone](https://www.polyphone.io/en/soundfonts/synthesizers/493-roland-alpha-juno-2-jump) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); o arquivo convertido segue a mesma licença |
+| Roland Alpha Juno-2 Axel-F | Soundsource Studios, [Polyphone](https://www.polyphone.io/en/soundfonts/synthesizers/492-roland-alpha-juno-2-axel-f) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); afinação corrigida; o arquivo convertido segue a mesma licença |
 
 ## O que ficou de fora
 

@@ -35,4 +35,5 @@ export const RECORDED = [
   R('junosaturn', 'pluck', 'Roland', 'Alpha Juno-2 Saturn', 'sintetizador analógico, 1986', SSS('491-roland-alpha-juno-2-saturn'), { mod: 'chorus', fxAmt: 0, rev: .2 }, { rel: .3 }),
   R('junostring', 'strings', 'Roland', 'Alpha Juno-2 A-String', 'sintetizador analógico, 1986', SSS('495-roland-alpha-juno-2-a-string'), { mod: 'chorus', fxAmt: 0, rev: .24 }, { rel: .5 }),
   R('junojump', 'pad', 'Roland', 'Alpha Juno-2 Jump', 'sintetizador analógico, 1986', SSS('493-roland-alpha-juno-2-jump'), { mod: 'chorus', fxAmt: 0 }, { rel: .25 }),
+  R('junoaxel', 'lead', 'Roland', 'Alpha Juno-2 Axel-F', 'sintetizador analógico, 1986', SSS('492-roland-alpha-juno-2-axel-f'), { mod: 'chorus', fxAmt: 0 }, { rel: .2 }),
 ];
