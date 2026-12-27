@@ -1,6 +1,6 @@
 # Timbres NP-11
 
-App que dá 80 timbres novos ao Yamaha Piaggero NP-11: 24 gravados, com marca e modelo, e 56 sintetizados. O teclado manda as notas por MIDI; o PC ou o celular gera o som.
+App que dá 83 timbres novos ao Yamaha Piaggero NP-11: 27 gravados, com marca e modelo, e 56 sintetizados. O teclado manda as notas por MIDI; o PC ou o celular gera o som.
 
 > [!important] O som sai do PC ou do celular
 > O NP-11 não tem entrada de áudio nem aceita timbres novos na memória. Ligue fone ou caixa **no aparelho que roda o app**, com cabo. Bluetooth atrasa demais.
@@ -35,7 +35,7 @@ App que dá 80 timbres novos ao Yamaha Piaggero NP-11: 24 gravados, com marca e 
 
 ## Sobre os sons
 
-**Gravados (24):** vêm de bibliotecas livres, com o nome do instrumento que foi gravado. Autores, licenças e o que ficou de fora: [[CREDITOS]]. Alguns foram gravados de um emulador do original (Hammond, DX7, Lately Bass), e o app avisa. Para tocar sem internet, abra antes cada timbre que vai usar.
+**Gravados (27):** vêm de bibliotecas livres, com o nome do instrumento que foi gravado. Autores, licenças e o que ficou de fora: [[CREDITOS]]. Alguns foram gravados de um emulador do original (Hammond, DX7, Lately Bass), e o app avisa. Para tocar sem internet, abra antes cada timbre que vai usar.
 
 **Importados:** o app acha a nota de cada arquivo e espalha o som pelo teclado. Se soar na oitava errada, corrija em Ajustes, Editar. Notas soltas funcionam; melodias e acordes prontos não viram timbre. Sons do [Sample Focus](https://samplefocus.com/license) só podem entrar assim: a licença proíbe redistribuir os arquivos, então eles não vão para o GitHub.
 

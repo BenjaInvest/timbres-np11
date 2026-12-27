@@ -32,4 +32,7 @@ export const RECORDED = [
   R('dxbass', 'lead', 'Yamaha', 'DX7 Bass 1', 'gravado do emulador Hexter', FP('Synthesizer/synth-bass.html'), { rev: .04 }, { rel: .12 }),
   R('lately', 'lead', 'Yamaha', 'TX81Z Lately Bass', 'gravado do emulador Dexed', FP('Synthesizer/synth-bass.html', 'Yingchun Soul (FreePats)'), { rev: .04 }, { rel: .12 }),
   R('dw8000', 'pluck', 'Korg', 'DW-8000 Digital Wire', 'sintetizador híbrido, 1985', SSS('494-korg-dw-8000-digital-wire'), { mod: 'chorus', fxAmt: .15, rev: .2 }, { rel: .3 }),
+  R('junosaturn', 'pluck', 'Roland', 'Alpha Juno-2 Saturn', 'sintetizador analógico, 1986', SSS('491-roland-alpha-juno-2-saturn'), { mod: 'chorus', fxAmt: 0, rev: .2 }, { rel: .3 }),
+  R('junostring', 'strings', 'Roland', 'Alpha Juno-2 A-String', 'sintetizador analógico, 1986', SSS('495-roland-alpha-juno-2-a-string'), { mod: 'chorus', fxAmt: 0, rev: .24 }, { rel: .5 }),
+  R('junojump', 'pad', 'Roland', 'Alpha Juno-2 Jump', 'sintetizador analógico, 1986', SSS('493-roland-alpha-juno-2-jump'), { mod: 'chorus', fxAmt: 0 }, { rel: .25 }),
 ];

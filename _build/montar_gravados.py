@@ -4,7 +4,7 @@ import json, os, struct, subprocess, sys, concurrent.futures as cf
 import numpy as np
 W, OUT, only = sys.argv[1], os.path.abspath(sys.argv[2]), sys.argv[3:]
 sys.stdout.reconfigure(encoding='utf8'); os.chdir(W); os.makedirs(OUT, exist_ok=True); SR = 44100
-SUST = {'unitra', 'dxbrass', 'hohner', 'draw', 'perc', 'rock'}
+SUST = {'unitra', 'dxbrass', 'hohner', 'draw', 'perc', 'rock', 'junostring', 'junoaxel', 'junojump'}
 NOMES = {'steinb', 'kawai', 'knight', 'yamup', 'txfm', 'txclav', 'txpiano'}
 NAT = lambda f: int(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=sample_rate', '-of', 'csv=p=0', f]).split()[0].strip(b','))
 def read(f):

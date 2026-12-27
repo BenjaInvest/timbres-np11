@@ -16,6 +16,9 @@ As notas foram escolhidas, cortadas, normalizadas e convertidas para MP3 a parti
 | Yamaha DX7 Brass 7 e TX81Z Lately Bass, gravados do emulador Dexed | Strix SoundFont Team; Yingchun Soul, [FreePats](https://freepats.zenvoid.org/) | CC0 |
 | Hammond drawbar, percussão e rock, gravados do emulador setBfree | Roberto e Strix SoundFont Team, [FreePats](https://freepats.zenvoid.org/Organ/electric-organ.html) | CC0 |
 | Korg DW-8000 Digital Wire | Soundsource Studios, [Polyphone](https://www.polyphone.io/en/soundfonts/synthesizers/494-korg-dw-8000-digital-wire) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); o arquivo convertido segue a mesma licença |
+| Roland Alpha Juno-2 Saturn | Soundsource Studios, [Polyphone](https://www.polyphone.io/en/soundfonts/synthesizers/491-roland-alpha-juno-2-saturn) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); o arquivo convertido segue a mesma licença |
+| Roland Alpha Juno-2 A-String | Soundsource Studios, [Polyphone](https://www.polyphone.io/en/soundfonts/synthesizers/495-roland-alpha-juno-2-a-string) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); o arquivo convertido segue a mesma licença |
+| Roland Alpha Juno-2 Jump | Soundsource Studios, [Polyphone](https://www.polyphone.io/en/soundfonts/synthesizers/493-roland-alpha-juno-2-jump) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); o arquivo convertido segue a mesma licença |
 
 ## O que ficou de fora
 
