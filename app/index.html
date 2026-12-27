@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Timbres NP-11</title>
+<meta name="description" content="Novos timbres para o Yamaha Piaggero NP-11 pelo MIDI.">
+<meta name="theme-color" content="#17373d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" data-view="sounds">
+  <header class="top">
+    <button id="midi" class="midi" data-state="off"><i></i><span>Conectar</span></button>
+    <div class="topright">
+      <button id="rec" class="plain" aria-pressed="false">Gravar</button>
+      <button id="panic" class="plain" title="Silencia notas presas">Parar som</button>
+      <button id="openset" class="plain">Ajustes</button>
+    </div>
+  </header>
+
+  <section class="now" aria-label="Timbre atual">
+    <div class="layers" role="group" aria-label="Camadas">
+      <button class="layer" data-l="0"></button>
+      <button class="layer" data-l="1"></button>
+    </div>
+    <progress id="load" max="1" value="0" hidden></progress>
+  </section>
+
+  <div class="views" role="group" aria-label="Tela">
+    <button data-v="sounds" aria-pressed="true">Timbres</button>
+    <button data-v="shape" aria-pressed="false">Ajustar som</button>
+  </div>
+
+  <main>
+    <section class="sounds" aria-label="Lista de timbres">
+      <nav class="fams" id="fams" aria-label="Famílias"></nav>
+      <div class="brands" id="brands" role="group" aria-label="Estilo"></div>
+      <div class="tabs" id="tabs"></div>
+    </section>
+    <section class="shape" aria-label="Ajuste do som">
+      <div id="layeropts" class="layeropts"></div>
+      <div id="bars" class="bars" hidden></div>
+      <div id="rot" class="rot" hidden><button id="rotbtn" aria-pressed="false">Leslie rápida</button></div>
+      <div id="sliders" class="sliders"></div>
+      <div class="shapebtns"><button id="fav" class="plain"></button><button id="learn" class="plain">Usar botão do teclado</button><button id="reset" class="plain">Voltar ao original</button></div>
+    </section>
+  </main>
+
+  <footer class="kb">
+    <div class="felt"></div>
+    <div class="kbrow"><button id="octd" aria-label="Oitava abaixo">−</button><div id="keys" class="keys"></div><button id="octu" aria-label="Oitava acima">+</button></div>
+  </footer>
+</div>
+
+<div id="wake" class="wake" hidden><button>Ligar o som</button></div>
+<div id="toast" class="toast" role="status"></div>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Ajustes</h2>
+    <label>Volume geral <input type="range" id="s-master" min="0" max="1" step=".01"></label>
+    <label>Transpor <span class="step"><button type="button" data-t="-1" aria-label="Meio tom abaixo">−</button><output id="s-tr">0</output><button type="button" data-t="1" aria-label="Meio tom acima">+</button></span></label>
+    <label>Peso do toque <select id="s-curve"><option value="soft">Leve: som forte com pouca força</option><option value="normal">Normal</option><option value="hard">Pesado: exige mais força</option><option value="fixed">Fixo: ignora a força</option></select></label>
+    <label>Tempo do eco <input type="range" id="s-delay" min=".08" max=".9" step=".01"></label>
+    <label class="check"><input type="checkbox" id="s-lite"> Modo leve: ligue se o som picotar no celular</label>
+    <p id="s-lat" class="note"></p>
+    <h3>Para o NP-11 não tocar junto</h3>
+    <p>Segure <b>Demo</b> e depois <b>Metronome</b>. Com os dois presos, aperte o último <b>Lá sustenido</b> (a tecla preta mais à direita). Isso desliga o som interno. Repita para ligar de novo.</p>
+    <h3>SoundFonts</h3>
+    <p>Um arquivo .sf2 traz instrumentos gravados de verdade. Os timbres dele aparecem em “Importados”.</p>
+    <button type="button" id="import" class="plain">Importar .sf2</button>
+    <div id="sflist"></div>
+    <button class="close">Fechar</button>
+  </form>
+</dialog>
+<input type="file" id="file" accept=".sf2,application/octet-stream" hidden>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
