@@ -19,7 +19,7 @@ App que dá 56 timbres novos ao Yamaha Piaggero NP-11. O teclado manda as notas 
 4. Desligue o som interno do NP-11 (Local Control): segure **Demo**, depois **Metronome**, e com os dois presos aperte o último **Lá sustenido**, a tecla preta mais à direita. Repita para religar. Baixar o volume do teclado também resolve.
 
 **No PC:** dê dois cliques em `Abrir no PC.bat` (usa o Python já instalado).
-**No celular:** o app precisa estar em um endereço https. Depois de aberto, use “Adicionar à tela inicial”; funciona sem internet.
+**No celular (e em qualquer PC):** abra <https://benjainvest.github.io/timbres-np11/app/> no Chrome e use “Adicionar à tela inicial”. Depois da primeira vez, funciona sem internet.
 
 ## Usar
 
@@ -37,6 +37,8 @@ App que dá 56 timbres novos ao Yamaha Piaggero NP-11. O teclado manda as notas 
 Os timbres são síntese própria, inspirada em Yamaha, Korg, Nord e Roland. Não são as amostras originais das marcas, que têm direitos autorais. Órgãos, pianos elétricos, pads e sintetizadores se prestam bem à síntese; o piano acústico é o que mais ganha com um SoundFont gravado.
 
 ## Arquivos
+
+Repositório: <https://github.com/BenjaInvest/timbres-np11>. Cada envio para a `main` atualiza o link em cerca de um minuto.
 
 - `app/js/presets.js`: lista de timbres. Copie uma linha para criar outro.
 - `app/js/engine.js`: motor, efeitos e vozes. `render-worker.js`: pianos, FM, cordas e sinos. `sf2.js`: SoundFont.
