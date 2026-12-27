@@ -40,6 +40,45 @@ class Bank {
   trim() { for (const [k, s] of this.sets) { if (this.sets.size <= 5) break; if (!s.users && s.ready === s.total) this.sets.delete(k); } }
 }
 
+/* ---------- instrumentos gravados: um arquivo por timbre, com um MP3 por nota ---------- */
+class RecBank {
+  constructor(ctx, base = new URL('../sons/', import.meta.url)) { this.ctx = ctx; this.base = base; this.sets = new Map(); this.onerror = null; }
+  get(file, lite) {
+    const key = file + (lite ? ':leve' : ''); let s = this.sets.get(key);
+    if (s) { this.sets.delete(key); this.sets.set(key, s); return s; }
+    s = { layers: [], total: 1, ready: 0, users: 0, frac: 0 }; this.sets.set(key, s);
+    s.promise = this.load(file, s, lite).catch(e => { this.sets.delete(key); s.failed = true; s.total = s.ready = 1; console.error('gravado', file, e); this.onerror?.(e); });
+    this.trim(); return s;
+  }
+  async load(file, s, lite) {
+    const r = await fetch(new URL(file + '.np11', this.base)); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const size = +r.headers.get('content-length') || 0; let buf;
+    if (r.body && size) { // mostra o andamento do download na primeira metade da barra
+      const parts = [], rd = r.body.getReader(); let n = 0;
+      for (; ;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; s.frac = Math.min(.5, n / size * .5); }
+      buf = await new Blob(parts).arrayBuffer();
+    } else buf = await r.arrayBuffer();
+    s.frac = .5; const hl = new DataView(buf).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))), at = 4 + hl;
+    // modo leve: só a camada fraca e a forte, em mono, para caber na memória do celular
+    const use = lite && h.layers > 2 ? [0, h.layers - 1] : Array.from({ length: h.layers }, (_, i) => i);
+    s.layers = use.map(() => new Map()); const cache = new Map();
+    const q = h.zones.filter(z => use.includes(z.l)).sort((a, b) => Math.abs(a.n - 62) - Math.abs(b.n - 62) || b.l - a.l); s.total = q.length;
+    const next = async () => {
+      for (let z; (z = q.shift());) {
+        const b = await (cache.get(z.o) || cache.set(z.o, this.decode(buf.slice(at + z.o, at + z.o + z.b), z.s, lite)).get(z.o));
+        s.layers[use.indexOf(z.l)].set(z.n, { ...z, ...b }); s.ready++;
+      }
+    };
+    await Promise.all([next(), next(), next(), next()]);
+  }
+  async decode(data, sec, lite) {
+    let b = await this.ctx.decodeAudioData(data); const skip = b.duration - sec > .024 ? 1105 / 44100 : 0; // navegador que não desconta o atraso do MP3
+    if (lite && b.numberOfChannels > 1) { const m = this.ctx.createBuffer(1, b.length, b.sampleRate), o = m.getChannelData(0), l = b.getChannelData(0), r = b.getChannelData(1); for (let i = 0; i < o.length; i++) o[i] = (l[i] + r[i]) * .5; b = m; }
+    return { buf: b, skip };
+  }
+  trim() { let n = this.sets.size; for (const [k, s] of this.sets) { if (n <= 3) break; if (!s.users && s.ready === s.total) { this.sets.delete(k); n--; } } }
+}
+
 /* ---------- formas de onda ---------- */
 const wave = (ctx, amps) => { const n = amps.length + 1, re = new Float32Array(n), im = new Float32Array(n); amps.forEach((a, i) => im[i + 1] = a); return ctx.createPeriodicWave(re, im, { disableNormalization: true }); };
 const TONE = [1, 3, 2, 4, 6, 8, 10, 12, 16]; // harmônicos das barras, a partir de 16'
@@ -112,6 +151,7 @@ class Part {
     this.rev = G(0); this.vol.connect(this.rev).connect(eng.room(fx.room));
     this.gens = preset.gen.map(g => {
       if (g.t === 'smp') { const bank = eng.bank.get(JSON.stringify([g.model, g.p]), g); bank.users++; return { ...g, bank }; }
+      if (g.t === 'rec') { const bank = eng.rec.get(g.file, eng.lite); bank.users++; return { ...g, bank }; }
       if (g.t === 'organ') return { ...g, bars: [...(set.bars && g === preset.gen[0] ? set.bars : g.bars)] };
       return g;
     });
@@ -226,6 +266,21 @@ class Part {
     this.releaser(v, out.gain, damp); this.end(v, v.stops[0]); return v;
   }
 
+  rec(g, note, vel, t) {
+    const L = g.bank.layers; if (!L.length) return null;
+    // a força escolhe a camada; se ela ainda não carregou, usa a mais próxima
+    const want = clamp(Math.floor(Math.pow(vel, 1.1) * L.length), 0, L.length - 1); let z, best = 1e9;
+    L.forEach((m, i) => { for (const [n, q] of m) { const d = Math.abs(n - note) + Math.abs(i - want) * 7; if (d < best) { best = d; z = q; } } });
+    if (!z || Math.abs(z.n - note) > 30) return null;
+    const c = this.eng.ctx, s = c.createBufferSource(), out = this.gain(0), v = { out, stops: [s], pitched: [] };
+    s.buffer = z.buf; s.playbackRate.value = Math.pow(2, (note - z.n + (z.t || 0) / 100) / 12);
+    if (z.loop) { s.loop = true; s.loopStart = z.loop[0] + z.skip; s.loopEnd = z.loop[1] + z.skip; }
+    if (s.detune) { this.pitch.connect(s.detune); v.pitched.push(s.detune); }
+    const amp = z.g * (g.flat ? .55 + .45 * vel : .1 + .9 * Math.pow(vel, 1.6));
+    s.connect(out).connect(this.in); s.start(t, z.skip); this.env(out.gain, t, amp, this.atk(0), 0, 1);
+    this.releaser(v, out.gain, this.preset.fam === 'piano' && note > 88 ? 1.5 : g.rel); this.end(v, s); return v;
+  }
+
   sf2(g, note, vel, t) {
     const vv = Math.round(vel * 127), c = this.eng.ctx, zs = g.zones.filter(z => note >= z.lo && note <= z.hi && vv >= z.vlo && vv <= z.vhi).slice(0, 6);
     if (!zs.length) return null;
@@ -313,7 +368,7 @@ const DRIVE = curve(x => Math.tanh(1.6 * (x + .12 * x * x)) / 1.1);
 export class Engine {
   constructor(ctx, bank, lite = false) {
     this.lite = lite;
-    this.ctx = ctx; this.bank = bank || new Bank(ctx); this.waves = makeWaves(ctx);
+    this.ctx = ctx; this.bank = bank || new Bank(ctx); this.rec = new RecBank(ctx); this.waves = makeWaves(ctx);
     this.noise = noiseBuf(ctx, 2); this.click = noiseBuf(ctx, .012, t => Math.exp(-t * 500) * Math.min(1, t * 4000));
     const G = v => { const g = ctx.createGain(); g.gain.value = v; return g; };
     this.dry = G(1); this.master = G(.8); this.dry.connect(this.master);
@@ -341,7 +396,7 @@ export class Engine {
     p.modGain.gain.value = this.wheel * 45; p.bend.offset.value = this.bendV;
     if (old) old.retire(); return p;
   }
-  loading() { return this.parts.map((p, i) => this.layer[i].on && p ? Math.min(1, ...p.gens.filter(g => g.bank).map(g => g.bank.ready / g.bank.total)) : 1); }
+  loading() { return this.parts.map((p, i) => this.layer[i].on && p ? Math.min(1, ...p.gens.filter(g => g.bank).map(g => { const b = g.bank, x = b.ready / b.total; return b.frac === undefined || x === 1 ? x : b.ready ? .5 + x / 2 : b.frac; })) : 1); }
   noteOn(k, vel) {
     const t = this.ctx.currentTime; if (this.held.has(k)) this.noteOff(k, true);
     const h = { vs: [], monos: [] }; this.held.set(k, h);

@@ -40,7 +40,7 @@
   <main>
     <section class="sounds" aria-label="Lista de timbres">
       <nav class="fams" id="fams" aria-label="Famílias"></nav>
-      <div class="brands" id="brands" role="group" aria-label="Estilo"></div>
+      <div class="brands" id="brands" role="group" aria-label="Marca"></div>
       <div class="tabs" id="tabs"></div>
     </section>
     <section class="shape" aria-label="Ajuste do som">
@@ -76,6 +76,9 @@
     <p>Um arquivo .sf2 traz instrumentos gravados de verdade. Os timbres dele aparecem em “Importados”.</p>
     <button type="button" id="import" class="plain">Importar .sf2</button>
     <div id="sflist"></div>
+    <h3>Timbres gravados</h3>
+    <p>Cada um é baixado na primeira vez que você o abre e fica guardado para tocar sem internet. As notas foram encurtadas e convertidas para MP3. Nomes de marcas identificam apenas o instrumento gravado.</p>
+    <details><summary>Autores e licenças</summary><div id="credits"></div></details>
     <button class="close">Fechar</button>
   </form>
 </dialog>

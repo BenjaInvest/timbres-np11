@@ -1,15 +1,17 @@
 import { Engine } from './engine.js';
-import { FAMILIES, PRESETS } from './presets.js';
+import { FAMILIES, PRESETS as SYNTH } from './presets.js';
+import { RECORDED } from './recorded.js';
 import { LEVELS } from './levels.js';
 import { parseSF2 } from './sf2.js';
 
 const $ = s => document.querySelector(s), el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
 const press = (b, on) => b.setAttribute('aria-pressed', on);
+const PRESETS = [...SYNTH, ...RECORDED];
 for (const p of PRESETS) p.trim = LEVELS[p.id] ?? 1;
 
 /* ---------- estado salvo ---------- */
 const KEY = 'timbres-np11';
-const S = Object.assign({ l: [{ id: 'grand', on: true, zone: 'all', oct: 0 }, { id: 'strings', on: false, zone: 'all', oct: 0 }], cur: 0, edits: {}, favs: ['grand', 'tine', 'gospel', 'worship'], map: {}, curve: 'normal', tr: 0, master: .8, delay: .36, split: 60, fam: 'piano', brand: '', sf: [], lite: matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const S = Object.assign({ l: [{ id: 'grand', on: true, zone: 'all', oct: 0 }, { id: 'strings', on: false, zone: 'all', oct: 0 }], cur: 0, edits: {}, favs: ['grand', 'tine', 'gospel', 'worship'], map: {}, curve: 'normal', tr: 0, master: .8, delay: .36, split: 60, fam: 'rec', brand: '', sf: [], lite: matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches }, JSON.parse(localStorage.getItem(KEY) || '{}'));
 let saveT; const save = () => { clearTimeout(saveT); saveT = setTimeout(() => localStorage.setItem(KEY, JSON.stringify(S)), 200); };
 addEventListener('pagehide', () => localStorage.setItem(KEY, JSON.stringify(S)));
 
@@ -25,6 +27,7 @@ const imported = new Map();
 /* ---------- som ---------- */
 const ctx = new AudioContext({ latencyHint: 'interactive' });
 const eng = new Engine(ctx, null, S.lite); window.eng = eng;
+eng.rec.onerror = () => toast('Não consegui baixar este timbre. Confira a internet e toque nele de novo.');
 const defaults = p => ({ vol: .75, bright: .5, atk: 0, rel: .5, fxAmt: 0, drive: 0, delay: 0, rev: .2, ...Object.fromEntries(['bright', 'fxAmt', 'drive', 'delay', 'rev'].filter(k => p.fx[k] !== undefined).map(k => [k, p.fx[k]])), bars: p.gen[0]?.t === 'organ' ? p.gen[0].bars : undefined });
 const settings = p => ({ ...defaults(p), ...S.edits[p.id] });
 let loadSeq = [0, 0];
@@ -83,25 +86,27 @@ const famOf = i => find(S.l[i].id)?.fam || 'piano', curP = () => find(S.l[S.cur]
 function draw() {
   document.querySelectorAll('.layer').forEach((b, i) => {
     const l = S.l[i], p = find(l.id) || PRESETS[0]; b.style.setProperty('--fam', `var(--${p.fam})`); b.classList.toggle('off', !l.on); press(b, S.cur === i);
-    b.replaceChildren(el('small', { textContent: l.on ? (i ? 'Camada B' : 'Camada A') + ({ all: '', low: ', mão esquerda', high: ', mão direita' })[l.zone] : (i ? 'Camada B desligada' : 'Camada A desligada') }), el('b', { textContent: p.name }), el('small', { textContent: S.cur === i ? [p.brand && 'Estilo ' + p.brand, p.ref].filter(Boolean).join(', ') : '' }));
+    b.replaceChildren(el('small', { textContent: l.on ? (i ? 'Camada B' : 'Camada A') + ({ all: '', low: ', mão esquerda', high: ', mão direita' })[l.zone] : (i ? 'Camada B desligada' : 'Camada A desligada') }), el('b', { textContent: p.name }), el('small', { textContent: S.cur === i ? [p.brand && !p.rec && 'Estilo ' + p.brand, p.ref].filter(Boolean).join(', ') : '' }));
   });
   $('.layers').classList.toggle('second', S.cur === 1);
   drawTabs(); drawShape();
 }
+const inFam = () => S.fam === 'fav' ? S.favs.map(find).filter(Boolean) : S.fam === 'mine' ? mine() : S.fam === 'rec' ? RECORDED : [...RECORDED, ...SYNTH].filter(p => p.fam === S.fam);
+const brandsOf = () => { const b = [...new Set(inFam().map(p => p.brand).filter(Boolean))]; if (S.brand && !b.includes(S.brand)) S.brand = ''; return ['', ...b]; };
 function drawFams() {
-  $('#fams').replaceChildren(...[{ id: 'fav', name: 'Favoritos' }, ...FAMILIES].map(f => { const b = el('button', { textContent: f.name, onclick: () => { S.fam = f.id; drawFams(); drawTabs(); $('#tabs').scrollTop = 0; save(); } }); press(b, S.fam === f.id); b.style.setProperty('--fam', `var(--${f.id === 'fav' ? 'ivory' : f.id})`); return b; }));
+  $('#fams').replaceChildren(...[{ id: 'fav', name: 'Favoritos' }, { id: 'rec', name: 'Gravados' }, ...FAMILIES].map(f => { const b = el('button', { textContent: f.name, onclick: () => { S.fam = f.id; drawFams(); drawTabs(); $('#tabs').scrollTop = 0; save(); } }); press(b, S.fam === f.id); b.style.setProperty('--fam', `var(--${f.id === 'fav' || f.id === 'rec' ? 'ivory' : f.id})`); return b; }));
   $('#fams [aria-pressed=true]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
-  $('#brands').replaceChildren(...['', 'Yamaha', 'Korg', 'Nord', 'Roland'].map(n => { const b = el('button', { textContent: n || 'Todos os estilos', onclick: () => { S.brand = n; drawFams(); drawTabs(); save(); } }); press(b, S.brand === n); return b; }));
+  $('#brands').replaceChildren(...brandsOf().map(n => { const b = el('button', { textContent: n || 'Todas as marcas', onclick: () => { S.brand = n; drawFams(); drawTabs(); save(); } }); press(b, S.brand === n); return b; }));
   $('#brands').hidden = S.fam === 'mine';
 }
 function drawTabs() {
-  let list = S.fam === 'fav' ? S.favs.map(find).filter(Boolean) : S.fam === 'mine' ? mine() : PRESETS.filter(p => p.fam === S.fam);
+  let list = inFam();
   if (S.brand && S.fam !== 'mine') list = list.filter(p => p.brand === S.brand);
   const box = $('#tabs'), y = box.scrollTop;
   box.replaceChildren(...list.map(p => { const b = el('button', { className: 'tab', onclick: () => { if (!S.l[S.cur].on) S.l[S.cur].on = true; setSound(S.cur, p.id); } }, el('b', { textContent: p.name }), el('small', { textContent: p.ref })); b.style.setProperty('--fam', `var(--${p.fam})`); press(b, S.l[S.cur].id === p.id); return b; }));
   if (!list.length) box.append(S.fam === 'mine'
     ? el('div', { className: 'empty' }, 'Importe um arquivo .sf2 para tocar instrumentos gravados de verdade. O arquivo fica guardado neste aparelho.', el('br'), el('button', { className: 'solid', textContent: 'Importar .sf2', onclick: () => $('#file').click() }))
-    : el('div', { className: 'empty', textContent: S.fam === 'fav' && !S.brand ? 'Abra um timbre e toque em “Guardar nos favoritos”.' : `Nenhum timbre no estilo ${S.brand} aqui. Escolha “Todos os estilos”.` }));
+    : el('div', { className: 'empty', textContent: S.fam === 'fav' && !S.brand ? 'Abra um timbre e toque em “Guardar nos favoritos”.' : `Nenhum timbre ${S.brand} aqui. Escolha “Todas as marcas”.` }));
   box.scrollTop = y;
 }
 const MODNAME = { chorus: 'Chorus', ensemble: 'Ensemble', phaser: 'Phaser', trem: 'Trêmolo', wah: 'Auto-wah', rotary: 'Caixa Leslie' };
@@ -186,6 +191,7 @@ $('#file').onchange = async e => {
     S.sf = [...S.sf.filter(x => x.file !== f.name), { file: f.name, presets: sf.presets.map(p => p.name) }]; S.fam = 'mine'; drawFams(); draw(); sfList(); save(); $('#settings').close(); toast(`${sf.presets.length} ${sf.presets.length === 1 ? 'timbre importado' : 'timbres importados'}.`);
   } catch (err) { toast(err.name === 'QuotaExceededError' ? 'Não há espaço livre neste aparelho para guardar o arquivo.' : err.message); }
 };
+$('#credits').replaceChildren(...[...new Set(RECORDED.map(p => p.rec.url))].map(u => { const ps = RECORDED.filter(p => p.rec.url === u), r = ps[0].rec; return el('p', { className: 'note' }, ps.map(p => p.name).join(', ') + ': ', el('a', { href: u, target: '_blank', rel: 'noopener', textContent: [...new Set(ps.map(p => p.rec.author))].join('; ') }), `, licença ${r.lic}.`); }));
 function sfList() { $('#sflist').replaceChildren(...S.sf.map(f => el('div', { className: 'sf' }, `${f.file} (${f.presets.length})`, el('button', { type: 'button', className: 'plain', textContent: 'Remover', onclick: async () => { await tx('readwrite', s => s.delete(f.file)); S.sf = S.sf.filter(x => x !== f); if (sfOpen?.file === f.file) sfOpen = null; S.l.forEach((l, i) => { if (!find(l.id)) setSound(i, 'grand'); }); sfList(); draw(); save(); } })))); }
 
 /* gravação do que está tocando */

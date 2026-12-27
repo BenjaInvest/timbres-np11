@@ -1,6 +1,6 @@
 # Timbres NP-11
 
-App que dá 56 timbres novos ao Yamaha Piaggero NP-11. O teclado manda as notas por MIDI; o PC ou o celular gera o som.
+App que dá 79 timbres novos ao Yamaha Piaggero NP-11: 23 gravados, com marca e modelo, e 56 sintetizados. O teclado manda as notas por MIDI; o PC ou o celular gera o som.
 
 > [!important] O som sai do PC ou do celular
 > O NP-11 não tem entrada de áudio nem aceita timbres novos na memória. Ligue fone ou caixa **no aparelho que roda o app**, com cabo. Bluetooth atrasa demais.
@@ -29,12 +29,15 @@ App que dá 56 timbres novos ao Yamaha Piaggero NP-11. O teclado manda as notas 
 | Baixo na esquerda, piano na direita | Em Ajustar som, Teclas: Esquerda em uma camada e Direita na outra |
 | Trocar timbre pelo NP-11 | Escolha o timbre, aperte “Usar botão do teclado” e depois um botão de timbre do NP-11 |
 | Mexer nas barras do órgão | Em Ajustar som, puxe as barras para baixo |
-| Instrumentos gravados de verdade | Ajustes, Importar .sf2 |
+| Instrumentos gravados, com marca e modelo | Aba Gravados. Cada um baixa na primeira vez que é aberto |
+| Usar outro arquivo .sf2 | Ajustes, Importar .sf2 |
 | Som picotando no celular | Ajustes, Modo leve |
 
 ## Sobre os sons
 
-Os timbres são síntese própria, inspirada em Yamaha, Korg, Nord e Roland. Não são as amostras originais das marcas, que têm direitos autorais. Órgãos, pianos elétricos, pads e sintetizadores se prestam bem à síntese; o piano acústico é o que mais ganha com um SoundFont gravado.
+**Gravados (23):** vêm de bibliotecas livres, com o nome do instrumento que foi gravado. Autores, licenças e o que ficou de fora: [[CREDITOS]]. Alguns foram gravados de um emulador do original (Hammond, DX7, Lately Bass), e o app avisa. Para tocar sem internet, abra antes cada timbre que vai usar.
+
+**Sintetizados (56):** síntese própria, inspirada em Yamaha, Korg, Nord e Roland. Não são amostras das marcas.
 
 ## Arquivos
 
@@ -42,6 +45,7 @@ Repositório: <https://github.com/BenjaInvest/timbres-np11>. Cada envio para a `
 
 - `app/js/presets.js`: lista de timbres. Copie uma linha para criar outro.
 - `app/js/engine.js`: motor, efeitos e vozes. `render-worker.js`: pianos, FM, cordas e sinos. `sf2.js`: SoundFont.
-- `_build/`: ícones e arquivo de teste.
+- `app/js/recorded.js`: lista dos timbres gravados. `app/sons/`: um arquivo por timbre.
+- `_build/`: ícones, arquivo de teste e os scripts que baixam e montam os gravados (`baixar_gravados.py`, `montar_gravados.py`).
 
 Fonte do MIDI: [NP-31/NP-11 MIDI Reference, Yamaha](https://th.yamaha.com/files/download/other_assets/9/323539/np31_en_mr_a0.pdf)
