@@ -1,5 +1,5 @@
 // Guarda o app para funcionar sem internet. Busca a versão nova primeiro; os sons gravados vêm do aparelho depois do primeiro uso.
-const C = 'np11-v2', SONS = 'np11-sons-v1', FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'js/app.js', 'js/engine.js', 'js/presets.js', 'js/recorded.js', 'js/levels.js', 'js/sf2.js', 'js/render-worker.js', 'icons/icon-192.png', 'icons/icon-512.png'];
+const C = 'np11-v3', SONS = 'np11-sons-v1', FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'js/app.js', 'js/engine.js', 'js/presets.js', 'js/recorded.js', 'js/levels.js', 'js/sf2.js', 'js/samples.js', 'js/render-worker.js', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('np11-') && x !== C && x !== SONS).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

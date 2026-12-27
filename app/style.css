@@ -119,3 +119,6 @@ dialog .plain { color: var(--ink); background: #d9ddd3; justify-self: start; } d
 @media (max-height: 480px) { .kb, .brands { display: none; } .layer { min-height: 54px; padding: 5px 12px; } .layer[aria-pressed=true] b { font-size: 22px; } .wake { bottom: 24px; } .toast { bottom: 20px; } .views button { min-height: 38px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 summary { cursor: pointer; padding: 10px 0; font-weight: 600; } #credits .note { margin: 0 0 8px; } #credits a { color: inherit; }
+dialog input[type=text] { height: 46px; padding: 0 10px; background: #fff; border: 1px solid #98a5a4; border-radius: 4px; width: 100%; font-size: 16px; }
+.witem { display: grid; grid-template-columns: 1fr 104px auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid #c3cabf; } .witem span { overflow-wrap: anywhere; } .witem small { grid-column: 1/-1; color: #8a2f1f; }
+.werr { color: #8a2f1f; font-weight: 600; } .werr:empty { display: none; } .wbtns { display: flex; gap: 10px; align-items: center; } dialog label.check[hidden] { display: none; } .sfb { display: flex; gap: 6px; }

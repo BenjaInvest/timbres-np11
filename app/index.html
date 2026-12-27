@@ -72,9 +72,9 @@
     <p id="s-lat" class="note"></p>
     <h3>Para o NP-11 não tocar junto</h3>
     <p>Segure <b>Demo</b> e depois <b>Metronome</b>. Com os dois presos, aperte o último <b>Lá sustenido</b> (a tecla preta mais à direita). Isso desliga o som interno. Repita para ligar de novo.</p>
-    <h3>SoundFonts</h3>
-    <p>Um arquivo .sf2 traz instrumentos gravados de verdade. Os timbres dele aparecem em “Importados”.</p>
-    <button type="button" id="import" class="plain">Importar .sf2</button>
+    <h3>Seus sons</h3>
+    <p>Escolha uma ou mais notas soltas em .wav ou .mp3, ou um arquivo .sf2. Os timbres aparecem em “Importados” e ficam só neste aparelho.</p>
+    <button type="button" id="import" class="plain">Importar sons</button>
     <div id="sflist"></div>
     <h3>Timbres gravados</h3>
     <p>Cada um é baixado na primeira vez que você o abre e fica guardado para tocar sem internet. As notas foram encurtadas e convertidas para MP3. Nomes de marcas identificam apenas o instrumento gravado.</p>
@@ -82,7 +82,21 @@
     <button class="close">Fechar</button>
   </form>
 </dialog>
-<input type="file" id="file" accept=".sf2,application/octet-stream" hidden>
+<dialog id="wav" aria-labelledby="w-title">
+  <form id="wavform" novalidate>
+    <h2 id="w-title">Novo timbre</h2>
+    <label>Marca <input type="text" id="w-brand" list="w-brands" autocomplete="off" maxlength="30" placeholder="Korg"></label><datalist id="w-brands"></datalist>
+    <label>Modelo <input type="text" id="w-model" autocomplete="off" maxlength="50" placeholder="M1, Organ 2"></label>
+    <h3>Notas</h3>
+    <p class="note">O app escutou cada arquivo e sugeriu a nota. Se o timbre soar na altura errada, corrija aqui.</p>
+    <div id="w-items"></div>
+    <label class="check"><input type="checkbox" id="w-hold"> Manter o som enquanto a tecla estiver presa</label>
+    <label class="check" id="w-splitrow"><input type="checkbox" id="w-split"> Criar um timbre para cada arquivo</label>
+    <p id="w-err" class="werr" role="alert"></p>
+    <div class="wbtns"><button type="submit" id="w-save" class="close">Salvar timbre</button><button type="button" id="w-cancel" class="plain">Cancelar</button></div>
+  </form>
+</dialog>
+<input type="file" id="file" accept=".wav,.mp3,.sf2,.ogg,.flac,.m4a,audio/*,application/octet-stream" multiple hidden>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

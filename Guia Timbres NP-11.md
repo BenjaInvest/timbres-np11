@@ -30,12 +30,14 @@ App que dá 79 timbres novos ao Yamaha Piaggero NP-11: 23 gravados, com marca e 
 | Trocar timbre pelo NP-11 | Escolha o timbre, aperte “Usar botão do teclado” e depois um botão de timbre do NP-11 |
 | Mexer nas barras do órgão | Em Ajustar som, puxe as barras para baixo |
 | Instrumentos gravados, com marca e modelo | Aba Gravados. Cada um baixa na primeira vez que é aberto |
-| Usar outro arquivo .sf2 | Ajustes, Importar .sf2 |
+| Usar seus sons (.wav, .mp3 ou .sf2) | Ajustes, Importar sons. Escolha uma ou mais notas soltas, escreva marca e modelo e salve. Ficam só naquele aparelho |
 | Som picotando no celular | Ajustes, Modo leve |
 
 ## Sobre os sons
 
 **Gravados (23):** vêm de bibliotecas livres, com o nome do instrumento que foi gravado. Autores, licenças e o que ficou de fora: [[CREDITOS]]. Alguns foram gravados de um emulador do original (Hammond, DX7, Lately Bass), e o app avisa. Para tocar sem internet, abra antes cada timbre que vai usar.
+
+**Importados:** o app acha a nota de cada arquivo e espalha o som pelo teclado. Se soar na oitava errada, corrija em Ajustes, Editar. Notas soltas funcionam; melodias e acordes prontos não viram timbre. Sons do [Sample Focus](https://samplefocus.com/license) só podem entrar assim: a licença proíbe redistribuir os arquivos, então eles não vão para o GitHub.
 
 **Sintetizados (56):** síntese própria, inspirada em Yamaha, Korg, Nord e Roland. Não são amostras das marcas.
 
